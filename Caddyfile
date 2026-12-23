@@ -1,0 +1,12 @@
+# Caddy obtains and renews Let's Encrypt certificates automatically.
+# SITE_SCHEME defaults to https; set SITE_SCHEME=http in .env to run without TLS
+# (e.g. before DNS points at this server).
+
+{$SITE_SCHEME:https}://adityaazizi.my.id {
+	encode zstd gzip
+	reverse_proxy web:80
+}
+
+{$SITE_SCHEME:https}://www.adityaazizi.my.id {
+	redir {$SITE_SCHEME:https}://adityaazizi.my.id{uri} permanent
+}
